@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c35">
+  <title>Лесная гавань — бронирование домов</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Лесная гавань — главная">
+      <span class="brand-mark">⌂</span>
+      <span><strong>Лесная гавань</strong><small>ЗАГОРОДНЫЙ ОТДЫХ</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="active" href="#catalog">Домики</a>
+      <a href="#map-section">Карта посёлка</a>
+      <a href="#bookings">Мои брони <span id="booking-count" class="nav-count">0</span></a>
+    </nav>
+    <a class="top-action" href="#catalog">Выбрать дом <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> МЕСТО, ГДЕ МОЖНО ВЫДОХНУТЬ</p>
+        <h1>Ваш тихий уголок<br><em>среди природы</em></h1>
+        <p class="hero-description">Уютные домики у озера, сосновый воздух и время только для себя. Выберите место на карте и спланируйте отдых.</p>
+        <a class="hero-link" href="#map-section">Найти свой дом <span>↓</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Иллюстрация домика среди сосен">
+        <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="pine pine-one">♠</div><div class="pine pine-two">♠</div><div class="pine pine-three">♠</div>
+        <div class="cabin"><div class="roof"></div><div class="cabin-body"><i></i><b></b></div></div>
+        <div class="lake"></div>
+        <span class="art-caption">ТИШИНА · ПРИРОДА · КОМФОРТ</span>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Преимущества">
+      <div><strong>8</strong><span>уютных домиков</span></div>
+      <div><strong>2 км</strong><span>лесных маршрутов</span></div>
+      <div><strong>24/7</strong><span>время для отдыха</span></div>
+      <p>Найдите место, которое подходит именно вам</p>
+    </section>
+
+    <section id="catalog" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">ВЫБЕРИТЕ СВОЁ МЕСТО</p><h2>Домики для отдыха</h2></div>
+        <p class="section-note">Выберите дом на схеме или в списке.<br>Свободные варианты доступны для бронирования.</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-title"><span class="filter-icon">⌕</span><div><strong>Подберите домик</strong><small>Настройте параметры поиска</small></div></div>
+        <label class="filter-field">Количество гостей
+          <select id="guest-filter">
+            <option value="1">От 1 гостя</option><option value="2">От 2 гостей</option>
+            <option value="3">От 3 гостей</option><option value="4">От 4 гостей</option>
+            <option value="5">От 5 гостей</option><option value="6">От 6 гостей</option>
+          </select>
+        </label>
+        <label class="filter-field">Цена за ночь
+          <select id="price-filter">
+            <option value="999999">Любая цена</option><option value="5000">До 5 000 ₽</option>
+            <option value="6500">До 6 500 ₽</option><option value="8000">До 8 000 ₽</option>
+          </select>
+        </label>
+        <label class="filter-field search-field">Поиск по названию
+          <input id="house-search" type="search" placeholder="Например, у озера" autocomplete="off">
+        </label>
+        <label class="filter-field sort-field">Сортировка
+          <select id="sort-houses">
+            <option value="recommended">Сначала рекомендуемые</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="capacity">По вместимости</option>
+          </select>
+        </label>
+        <button id="reset-filters" class="text-button" type="button">Сбросить фильтры ↺</button>
+      </div>
+
+      <div class="workspace">
+        <div id="map-section" class="map-card">
+          <div class="panel-heading"><div><p class="eyebrow">ИНТЕРАКТИВНАЯ СХЕМА</p><h3>Карта посёлка</h3></div><span class="map-tag"><i></i> Лесная зона</span></div>
+          <div class="map-canvas" id="map-canvas" aria-label="Схема расположения домиков">
+            <div class="map-water"><span>ОЗЕРО ТИХОЕ</span></div>
+            <div class="map-road road-main"></div><div class="map-road road-branch"></div>
+            <div class="map-forest forest-a">♠　♠<br>　♠</div><div class="map-forest forest-b">♠　♠<br>♠</div>
+            <div class="map-label label-entrance">ВЪЕЗД</div><div class="map-label label-pier">ПИРС</div>
+            <div id="map-houses"></div>
+            <div class="map-compass">N<br>↑</div>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot free"></i>Свободен</span>
+            <span><i class="legend-dot selected"></i>Выбран</span>
+            <span><i class="legend-dot busy"></i>Занят</span>
+          </div>
+          <p class="map-hint">Нажмите на домик, чтобы посмотреть подробности</p>
+        </div>
+
+        <div class="house-list-card">
+          <div class="panel-heading"><div><p class="eyebrow">КАТАЛОГ</p><h3>Доступные домики</h3></div><span id="result-count" class="result-count" aria-live="polite">8 вариантов</span></div>
+          <div id="house-list" class="house-list"></div>
+          <p id="empty-results" class="empty-state" hidden>По вашим параметрам ничего не найдено. Измените фильтры.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="section-heading"><div><p class="eyebrow">ПЛАНИРУЙТЕ ОТДЫХ</p><h2>Бронирование</h2></div><p class="section-note">Выберите свободный домик —<br>и узнайте стоимость поездки.</p></div>
+      <div id="selection-placeholder" class="selection-placeholder">
+        <div class="placeholder-icon">⌂</div><div><strong>Сначала выберите домик</strong><p>Нажмите на свободный дом на карте или в списке, чтобы открыть форму бронирования.</p></div>
+      </div>
+      <div id="booking-layout" class="booking-layout" hidden>
+        <div class="selected-house-card">
+          <div class="selected-house-visual" id="selected-visual"><span>ЛЕСНАЯ ГАВАНЬ</span><b>⌂</b></div>
+          <div class="selected-house-info"><p class="eyebrow">ВАШ ВЫБОР</p><h3 id="selected-name"></h3><p id="selected-description"></p>
+            <div class="house-features"><span id="selected-capacity"></span><span id="selected-price"></span></div>
+          </div>
+        </div>
+        <form id="booking-form" class="booking-form" novalidate>
+          <p class="eyebrow">ДЕТАЛИ ПОЕЗДКИ</p><h3>Рассчитайте стоимость</h3>
+          <label>Количество гостей<input id="booking-guests" type="number" min="1" step="1" value="2" required><small id="guests-error" class="field-error"></small></label>
+          <label>Количество ночей<input id="booking-nights" type="number" min="1" max="30" step="1" value="2" required><small id="nights-error" class="field-error"></small></label>
+          <div class="price-summary"><span>Стоимость проживания</span><strong id="total-price">0 ₽</strong><small id="price-breakdown"></small></div>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button class="primary-button full-button" type="submit">Подтвердить бронь <span>→</span></button>
+          <small class="form-disclaimer">Без оплаты и регистрации. Это учебная демонстрация.</small>
+        </form>
+      </div>
+    </section>
+
+    <section id="bookings" class="bookings-section">
+      <div class="section-heading"><div><p class="eyebrow">ВАШИ ПОЕЗДКИ</p><h2>Мои брони</h2></div><span id="bookings-subtitle" class="section-note">Здесь будут отображаться ваши бронирования.</span></div>
+      <div id="my-bookings" class="my-bookings"><div class="no-bookings"><span>▤</span><strong>Пока нет бронирований</strong><p>Выберите домик и оформите первую учебную бронь.</p></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">⌂</span><span><strong>Лесная гавань</strong><small>ЗАГОРОДНЫЙ ОТДЫХ</small></span></a><p>© 2026 Лесная гавань · Учебный проект</p><p class="demo-notice">Учебное демо: бронирования сохраняются только в этом браузере. Реальная бронь не оформляется.</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script defer src="app.js"></script>
+</body>
+</html>
